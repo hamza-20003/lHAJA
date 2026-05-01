@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Arin Project - Love Test</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- LOGIN PAGE --- */
+        #login-page {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+            z-index: 10;
+        }
+
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-main { width: 100%; padding: 12px; background-color: #e31b23; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+        /* --- HEART PAGE --- */
+        #heart-page { display: none; flex-direction: column; align-items: center; }
+
+        .heart-container {
+            position: relative;
+            width: 450px;
+            height: 550px;
+            background-color: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .heart-wrapper { position: relative; width: 100%; height: 350px; }
+        .heart { position: absolute; width: 12px; height: 12px; background-color: #e31b23; transform: rotate(-45deg); opacity: 0; animation: appear 0.5s ease-out forwards; }
+        .heart::before, .heart::after { content: ""; position: absolute; width: 12px; height: 12px; background-color: #e31b23; border-radius: 50%; }
+        .heart::before { top: -6px; left: 0; } .heart::after { left: 6px; top: 0; }
+
+        .love-text { font-family: 'Caveat', cursive; font-size: 45px; color: #e31b23; opacity: 0; animation: fadeInText 1.5s ease-in forwards; animation-delay: 2.5s; }
+
+        .buttons-group { margin-top: 30px; display: flex; gap: 20px; opacity: 0; animation: fadeInText 1s ease-in forwards; animation-delay: 3.5s; }
+        
+        .btn-yes { padding: 10px 25px; background-color: #2ecc71; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 16px; }
+        .btn-no { padding: 10px 25px; background-color: #e74c3c; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 16px; position: absolute; transition: 0.2s ease; }
+
+        /* --- FLOWERS PAGE --- */
+        #flowers-page { display: none; text-align: center; flex-direction: column; align-items: center; }
+        .flower-emoji { font-size: 50px; position: absolute; animation: fall 3s linear infinite; }
+
+        @keyframes appear { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(-45deg); opacity: 1; } }
+        @keyframes fadeInText { 0% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+        .character {
+    position: absolute;
+    bottom: 120px; /* T-qder t-bddal hadchi 3la hsab l-blassa */
+    left: 20px;
+    width: 150px; /* Hjm dyal s-sghir */
+    z-index: 100;
+    opacity: 0;
+    animation: fadeInText 1s ease-in forwards;
+    animation-delay: 1s; /* I-ban chwiya qbel l-qelb may-3mer */
+}
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOGIN -->
+    <div id="login-page">
+        <h2 style="color: #e31b23;">Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button class="btn-main" onclick="checkLogin()">Enter</button>
+    </div>
+
+    <!-- 2. HEART & BUTTONS -->
+    <div id="heart-page">
+        <div class="heart-container">
+            <div class="heart-wrapper" id="container"></div>
+            <div class="love-text">I LOVE YOU Arin :) </div>
+            <div class="buttons-group">
+                <button class="btn-yes" onclick="showFlowers()">Yes, I love you too!</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 3. FLOWERS PAGE -->
+    <div id="flowers-page">
+        <h1 style="font-family: 'Caveat', cursive; font-size: 60px; color: #d62d37;">You made me so happy! 🌸</h1>
+        <p>I love you forever...</p>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if (user === "arin" && pass === "arin") {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('heart-page').style.display = 'flex';
+                startHeartAnimation();
+            } else { alert("Login ghalat!"); }
+        }
+
+        function startHeartAnimation() {
+            const container = document.getElementById('container');
+            for (let s = 10; s > 0; s -= 1) {
+                let step = (s === 10) ? 0.15 : 0.3; 
+                for (let t = 0; t <= Math.PI * 2; t += step) {
+                    const x = 16 * Math.pow(Math.sin(t), 3);
+                    const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.style.left = (225 + x * s) + 'px';
+                    heart.style.top = (170 + y * s) + 'px';
+                    heart.style.animationDelay = ((10 - s) * 0.2 + t * 0.2) + "s";
+                    container.appendChild(heart);
+                }
+            }
+        }
+
+        // L-bouton "No" li kay-hrab
+        function moveButton() {
+    const btn = document.getElementById('noBtn');
+    const card = document.querySelector('.heart-container');
+    
+    // Hna gha n-hissbou l-houdoud dyal l-card nichan
+    const maxWidth = card.clientWidth - btn.offsetWidth - 20; // -20 bach may-lseqch f l-itâr
+    const maxHeight = card.clientHeight - btn.offsetHeight - 20;
+    
+    // x o y gha ikounou ghir f west l-card
+    const randomX = Math.floor(Math.random() * maxWidth) + 10;
+    const randomY = Math.floor(Math.random() * maxHeight) + 10;
+    
+    btn.style.left = randomX + 'px';
+    btn.style.top = randomY + 'px';
+}
+
+        // Page dyal l-fleurs
+        function showFlowers() {
+            document.getElementById('heart-page').style.display = 'none';
+            document.getElementById('flowers-page').style.display = 'flex';
+            
+            // Boucle dyal l-fleur sghar
+            for (let i = 0; i < 50; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower-emoji';
+                flower.innerText = '🌸';
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                flower.style.delay = Math.random() * 5 + 's';
+                document.getElementById('flowers-page').appendChild(flower);
+            }
+        }
+    </script>
+</body>
+</html>
